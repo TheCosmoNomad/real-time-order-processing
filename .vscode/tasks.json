@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "order-service",
+      "type": "shell",
+      "command": "mvn spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/order-service"
+      }
+    },
+    {
+      "label": "inventory-service",
+      "type": "shell",
+      "command": "mvn spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/inventory-service"
+      }
+    },
+    {
+      "label": "notification-service",
+      "type": "shell",
+      "command": "mvn spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/notification-service"
+      }
+    },
+    {
+      "label": "analytics-service",
+      "type": "shell",
+      "command": "mvn spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/analytics-service"
+      }
+    },
+    {
+      "label": "frontend",
+      "type": "shell",
+      "command": "pnpm dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      }
+    },
+    {
+      "label": "Start All",
+      "dependsOn": [
+        "order-service",
+        "inventory-service",
+        "notification-service",
+        "analytics-service",
+        "frontend"
+      ],
+      "dependsOrder": "parallel"
+    }
+  ]
+}
